@@ -2,6 +2,7 @@ package com.example.learn.entites;
 
 import jakarta.persistence.*;
 
+import com.example.learn.enumeratior.CourseName;
 import org.springframework.stereotype.Indexed;
 
 @Indexed
@@ -14,8 +15,8 @@ public class Course
 	@SequenceGenerator(name = "courses_id_seq", sequenceName = "courses_id_seq", allocationSize = 1)
 	private int id;
 
-	@Column(name = "course_name", nullable = false, unique = true, length = 100)
-	private String courseName;
+	@Column(name = "course_code", nullable = false, unique = true, length = 100)
+	private int courseCode;
 
 	public int getId()
 	{
@@ -27,13 +28,13 @@ public class Course
 		this.id = id;
 	}
 
-	public String getCourseName()
+	public int getCourseCode()
 	{
-		return courseName;
+		return courseCode;
 	}
 
-	public void setCourseName(final String courseName)
+	public void setCourseCode(final int courseCode)
 	{
-		this.courseName = courseName;
+		this.courseCode = courseCode;
 	}
 }

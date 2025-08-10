@@ -4,13 +4,17 @@ public class StudentCourseRequest {
 
     private String Name;
     private String Email;
-    private String courseName;
+    private int courseCode;
 
-	public StudentCourseRequest(final String name, final String email, final String courseName)
+	public StudentCourseRequest()
+	{
+	}
+
+	public StudentCourseRequest(final String name, final String email, final int courseCode)
 	{
 		Name = name;
 		Email = email;
-		this.courseName = courseName;
+		this.courseCode = courseCode;
 	}
 
 	public String getName()
@@ -33,11 +37,13 @@ public class StudentCourseRequest {
 		Email = email;
 	}
 
-	public String getCourseName() {
-        return courseName;
-    }
+	public int getCourseCode()
+	{
+		return courseCode;
+	}
 
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
-    }
+	public void setCourseCode(final int courseCode)
+	{
+		this.courseCode = courseCode;
+	}
 }

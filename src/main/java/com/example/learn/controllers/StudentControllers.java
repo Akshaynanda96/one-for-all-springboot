@@ -26,7 +26,7 @@ public class StudentControllers
 		student.setEmail(request.getEmail());
 
 		Course course = new Course();
-		course.setCourseName(request.getCourseName());
+		course.setCourseCode(request.getCourseCode());
 
 		studentCourseService.saveStudentAndCourse(student, course);
 		return ResponseEntity.ok("Data saved successfully");

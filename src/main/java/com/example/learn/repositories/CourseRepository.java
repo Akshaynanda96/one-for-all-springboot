@@ -10,6 +10,6 @@ import org.springframework.stereotype.Repository;
 public interface CourseRepository
 		extends JpaRepository<Course, Integer>
 {
-	@Query("SELECT s FROM Course s WHERE s.courseName = :courseName")
-	Course findByName(@Param("courseName") String courseName);
+	@Query("SELECT s FROM Course s WHERE s.courseCode = :courseCode")
+	Course findByCourse(@Param("courseCode") int courseCode);
 }

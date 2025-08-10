@@ -1,6 +1,7 @@
 package com.example.learn.services;
 
 import com.example.learn.entites.*;
+import com.example.learn.enumeratior.CourseName;
 import com.example.learn.repositories.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -28,18 +29,25 @@ public class StudentCourseService
 	public void saveStudentAndCourse(Student student, Course course) {
 		logger.info("Saving student and course");
 
+		// ✅ Validate course code against enum
+		CourseName courseEnum = CourseName.get(course.getCourseCode());
+		if (courseEnum == CourseName.UNKNOWN) {
+			throw new IllegalArgumentException("Invalid course code: " + course.getCourseCode());
+		}
+
+		// ✅ Check student by email
 		Student existingStudent = studentRepository.findByStudentEmail(student.getEmail());
 		Student finalStudent = (existingStudent == null)
 									   ? studentRepository.save(student)
 									   : existingStudent;
 
-		// Check course by name
-		Course existingCourse = courseRepository.findByName(course.getCourseName());
+		// ✅ Check course by course code (integer)
+		Course existingCourse = courseRepository.findByCourse(course.getCourseCode());
 		Course finalCourse = (existingCourse == null)
 									 ? courseRepository.save(course)
 									 : existingCourse;
 
-		// Check mapping
+		// ✅ Check mapping
 		boolean mappingExists = mappingRepository.existsByStudentIdAndCourseId(
 				finalStudent.getId(), finalCourse.getId()
 		);
